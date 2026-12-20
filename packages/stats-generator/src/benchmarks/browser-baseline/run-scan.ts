@@ -1,5 +1,5 @@
 import { BrowserBaselineBenchmark } from '@framework-performance/results/benchmark-schemas'
-import { access, copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import {
@@ -9,50 +9,23 @@ import {
   detectFeatures,
   yearOf,
 } from 'baseline-detector'
-import { glob } from 'tinyglobby'
-import { packagesDir } from '../../utils/paths.ts'
 import { benchmarkOutputPath } from '../../utils/paths.ts'
 import { writeJsonFile } from '../../utils/files.ts'
+import {
+  browserBuildPath,
+  findBrowserFiles,
+} from '../shared/browser-build-files.ts'
 
 import type { TestConfig } from '../../types.ts'
 
-const IGNORED_BUILD_SEGMENTS = [
-  '/build/',
-  '/cache/',
-  '/diagnostics/',
-  '/server/',
-  '/standalone/',
-  '/trace/',
-  '/types/',
-]
-const IGNORED_BUILD_FILES = [
-  '/env.js',
-  '/handler.js',
-  '/index.js',
-  '/required-server-files.js',
-  '/shims.js',
-]
 const SOURCE_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte}'
 
-function isBrowserSourceFile(filePath: string) {
-  const normalized = `/${filePath.split('\\').join('/')}`
-
-  if (IGNORED_BUILD_FILES.includes(normalized)) {
-    return false
-  }
-
-  return !IGNORED_BUILD_SEGMENTS.some((segment) => normalized.includes(segment))
-}
-
 async function stageBrowserBuildFiles(buildOutputPath: string) {
-  await access(buildOutputPath)
-
+  const browserSourceFiles = await findBrowserFiles(
+    buildOutputPath,
+    SOURCE_FILE_GLOB,
+  )
   const scanDir = await mkdtemp(join(tmpdir(), 'framework-browser-baseline-'))
-  const sourceFiles = await glob(SOURCE_FILE_GLOB, {
-    cwd: buildOutputPath,
-    absolute: false,
-  }).catch(() => [])
-  const browserSourceFiles = sourceFiles.filter(isBrowserSourceFile)
 
   for (const file of browserSourceFiles) {
     const outputPath = join(scanDir, file)
@@ -70,11 +43,7 @@ export async function runBrowserBaselineScan(
   packageName: string,
   projectConfig: TestConfig,
 ) {
-  const buildOutputPath = join(
-    packagesDir,
-    packageName,
-    projectConfig.browserBuildOutputDir ?? projectConfig.buildOutputDir,
-  )
+  const buildOutputPath = browserBuildPath(packageName, projectConfig)
   const { scanDir, copiedFileCount } =
     await stageBrowserBuildFiles(buildOutputPath)
 

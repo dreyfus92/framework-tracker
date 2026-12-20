@@ -39,7 +39,13 @@ export function benchmarkMatrices(frameworks: FrameworkConfig[]) {
 
   return {
     install: matrix('starter', 'installDuration', 'dependencyCounts'),
-    build: matrix('starter', 'buildDuration', 'coreJS', 'browserBaseline'),
+    build: matrix(
+      'starter',
+      'buildDuration',
+      'coreJS',
+      'browserBaseline',
+      'polyfills',
+    ),
     devServer: matrix('starter', 'devServerStartUpDuration'),
     dependencies: matrix('starter', 'dependencyCounts', 'minimumNodeVersion'),
     ssrThroughput: matrix('app', 'ssrThroughput'),

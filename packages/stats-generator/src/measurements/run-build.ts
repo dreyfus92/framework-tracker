@@ -8,7 +8,12 @@ async function main() {
   const { packageName, framework, projectConfig } = getBenchmarkContext({
     project: 'starter',
   })
-  requireMeasurements(framework, ['buildDuration', 'coreJS', 'browserBaseline'])
+  requireMeasurements(framework, [
+    'buildDuration',
+    'coreJS',
+    'browserBaseline',
+    'polyfills',
+  ])
   await runBuildBenchmark(packageName, framework, projectConfig)
 }
 

@@ -45,6 +45,7 @@ export const MeasurementKeyOptions = [
   'devServerStartUpDuration',
   'coreJS',
   'browserBaseline',
+  'polyfills',
   'minimumNodeVersion',
   'csrLighthouse',
   'ssrLighthouse',

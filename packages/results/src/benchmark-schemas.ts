@@ -175,6 +175,21 @@ export const BrowserBaselineBenchmark = BaseBenchmark.extend({
   ),
 })
 
+export const PolyfillsBenchmark = BaseBenchmark.extend({
+  project: z.literal('starter'),
+  name: z.literal('polyfills'),
+  // Only the browser files which polyfill something
+  files: z.array(
+    z.object({
+      file: z.string(),
+      size: createValueWithUnit('bytes', z.number().int().nonnegative()),
+      // Loaded with `<script nomodule>`, which browsers with modules skip
+      oldBrowsersOnly: z.boolean(),
+      features: z.array(z.string()),
+    }),
+  ),
+})
+
 export const MinimumNodeVersionBenchmark = BaseBenchmark.extend({
   project: z.literal('starter'),
   name: z.literal('minimumNodeVersion'),
@@ -399,6 +414,7 @@ const BenchmarkResults = z.object({
   devServerStartUpDuration: DevServerStartupBenchmark.optional(),
   coreJS: CoreJsBenchmark.optional(),
   browserBaseline: BrowserBaselineBenchmark.optional(),
+  polyfills: PolyfillsBenchmark.optional(),
   minimumNodeVersion: MinimumNodeVersionBenchmark.optional(),
   csrLighthouse: CSRLighthouseBenchmark.optional(),
   ssrLighthouse: SSRLighthouseBenchmark.optional(),
