@@ -123,8 +123,7 @@
     "baselineStatus": null,
     "baselineYear": null,
     "baselineReason": null,
-    "baselineFeatureCount": { "value": 0, "unit": "count" },
-    "baselineFeatures": []
+    "baselineFeatureCount": { "value": 0, "unit": "count" }
   },
   "minimumNodeVersion": {
     "project": "starter",
