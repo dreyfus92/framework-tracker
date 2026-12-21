@@ -8,7 +8,7 @@ import type { TestConfig } from '../../types.ts'
 // native one, which the detector takes for a polyfill.
 const FETCH_WRAPPERS = ['starter-solid', 'starter-sveltekit']
 
-export async function runPolyfillScan(
+export async function runPolyfills(
   packageName: string,
   projectConfig: TestConfig,
 ) {

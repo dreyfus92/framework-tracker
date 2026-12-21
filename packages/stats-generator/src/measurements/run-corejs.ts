@@ -1,5 +1,5 @@
 import { runCoreJsScan } from '../benchmarks/core-js/run-scan.ts'
-import { runPolyfillScan } from '../benchmarks/polyfills/run-scan.ts'
+import { runPolyfills } from '../benchmarks/polyfills/run-polyfills.ts'
 import {
   getBenchmarkContext,
   requireMeasurements,
@@ -20,7 +20,7 @@ async function main() {
   }
   if (measurements.includes('polyfills')) {
     console.info('')
-    stats.polyfills = await runPolyfillScan(packageName, projectConfig)
+    stats.polyfills = await runPolyfills(packageName, projectConfig)
   }
 
   const outputPath = benchmarkOutputPath(packageName, 'corejs-stats.json')
