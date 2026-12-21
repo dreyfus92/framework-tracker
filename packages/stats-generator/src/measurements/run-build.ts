@@ -12,6 +12,7 @@ async function main() {
     'buildDuration',
     'coreJS',
     'browserBaseline',
+    'cssBaseline',
     'polyfills',
   ])
   await runBuildBenchmark(packageName, framework, projectConfig)
