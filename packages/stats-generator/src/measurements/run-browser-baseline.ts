@@ -1,6 +1,6 @@
 import {
   runBrowserBaselineScan,
-  scanCssBaseline,
+  runCssBaseline,
 } from '../benchmarks/browser-baseline/run-scan.ts'
 import { browserBuildPath } from '../benchmarks/shared/browser-build-files.ts'
 import {
@@ -31,7 +31,7 @@ async function main() {
     )
   }
   if (measurements.includes('cssBaseline')) {
-    stats.cssBaseline = await scanCssBaseline(buildOutputPath)
+    stats.cssBaseline = await runCssBaseline(buildOutputPath)
   }
 
   const outputPath = benchmarkOutputPath(

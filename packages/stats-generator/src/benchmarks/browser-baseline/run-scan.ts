@@ -84,7 +84,7 @@ function logBaseline(
   )
 }
 
-export async function scanCssBaseline(buildOutputPath: string) {
+export async function runCssBaseline(buildOutputPath: string) {
   const featuresByFile: FeatureMap = new Map()
   for (const file of await findBrowserFiles(
     buildOutputPath,

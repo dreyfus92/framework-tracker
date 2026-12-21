@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
-import { scanCssBaseline } from './run-scan.ts'
+import { runCssBaseline } from './run-scan.ts'
 
 test('scans the browser css files and the styles in built html', async (t) => {
   const build = await mkdtemp(join(tmpdir(), 'css-baseline-test-'))
@@ -21,7 +21,7 @@ test('scans the browser css files and the styles in built html', async (t) => {
     await writeFile(join(build, file), content)
   }
 
-  const result = await scanCssBaseline(build)
+  const result = await runCssBaseline(build)
 
   assert.deepEqual(
     result.baselineFeatures.map(({ id }) => id),
@@ -45,7 +45,7 @@ test('reads a style attribute as declarations, not a rule', async (t) => {
     '<p style="accent-color: red">a</p>',
   )
 
-  const result = await scanCssBaseline(build)
+  const result = await runCssBaseline(build)
 
   assert.deepEqual(
     result.baselineFeatures.map(({ id }) => id),
