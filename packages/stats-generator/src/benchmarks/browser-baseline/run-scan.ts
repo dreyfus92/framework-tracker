@@ -16,6 +16,7 @@ import {
   findBrowserFiles,
 } from '../shared/browser-build-files.ts'
 
+import type { FeatureMap } from 'baseline-detector'
 import type { TestConfig } from '../../types.ts'
 
 const SOURCE_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte}'
@@ -36,6 +37,32 @@ async function stageBrowserBuildFiles(buildOutputPath: string) {
   return {
     scanDir,
     copiedFileCount: browserSourceFiles.length,
+  }
+}
+
+function summarizeBaseline(featuresByFile: FeatureMap) {
+  const featureIds = [
+    ...new Set(
+      [...featuresByFile.values()].flatMap((features) =>
+        [...features].map((feature) => feature.id),
+      ),
+    ),
+  ].sort()
+  const target =
+    featureIds.length === 0
+      ? null
+      : detectBaselineTargetForFeatures(featuresByFile)
+  return {
+    baselineStatus: target?.status ?? null,
+    baselineYear:
+      target === null ? null : detectBaselineYearForFeatures(featuresByFile),
+    baselineReason: target?.reasons.length ? target.reasons : null,
+    baselineFeatureCount: { value: featureIds.length, unit: 'count' },
+    baselineFeatures: featureIds.map((id) => ({
+      id,
+      status: baselineStatusOf(id),
+      year: yearOf(id),
+    })),
   }
 }
 
@@ -72,30 +99,10 @@ export async function runBrowserBaselineScan(
         }
       }
     }
-    const featureIds = [
-      ...new Set(
-        [...featuresByFile.values()].flatMap((features) =>
-          [...features].map((feature) => feature.id),
-        ),
-      ),
-    ].sort()
-    const target =
-      featureIds.length === 0
-        ? null
-        : detectBaselineTargetForFeatures(featuresByFile)
     const stats = BrowserBaselineBenchmark.parse({
       project: 'starter',
       name: 'browserBaseline',
-      baselineStatus: target?.status ?? null,
-      baselineYear:
-        target === null ? null : detectBaselineYearForFeatures(featuresByFile),
-      baselineReason: target?.reasons.length ? target.reasons : null,
-      baselineFeatureCount: { value: featureIds.length, unit: 'count' },
-      baselineFeatures: featureIds.map((id) => ({
-        id,
-        status: baselineStatusOf(id),
-        year: yearOf(id),
-      })),
+      ...summarizeBaseline(featuresByFile),
     })
 
     const label =
@@ -104,7 +111,9 @@ export async function runBrowserBaselineScan(
         : stats.baselineStatus === false
           ? 'limited'
           : stats.baselineStatus
-    console.info(`  Detected ${featureIds.length} web platform feature(s).`)
+    console.info(
+      `  Detected ${stats.baselineFeatureCount.value} web platform feature(s).`,
+    )
     console.info(
       `  Baseline target: ${label}${stats.baselineReason ? ` (${stats.baselineReason.join(', ')})` : ''}`,
     )
