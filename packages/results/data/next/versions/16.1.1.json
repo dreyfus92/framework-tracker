@@ -478,6 +478,83 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "static/chunks/02bc40f210bf77ad.js",
+        "size": { "value": 18233, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["object-object"]
+      },
+      {
+        "file": "static/chunks/0808b4e8421f9960.js",
+        "size": { "value": 224518, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": [
+          "array-at",
+          "array-flat",
+          "object-hasown",
+          "object-object",
+          "promise-finally",
+          "string-trim-startend",
+          "symbol",
+          "url-canparse"
+        ]
+      },
+      {
+        "file": "static/chunks/949e980846935603.js",
+        "size": { "value": 157204, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["object-object"]
+      },
+      {
+        "file": "static/chunks/a6dad97d9634a72d.js",
+        "size": { "value": 112594, "unit": "bytes" },
+        "oldBrowsersOnly": true,
+        "features": [
+          "array",
+          "array-at",
+          "array-copywithin",
+          "array-fill",
+          "array-find",
+          "array-flat",
+          "array-from",
+          "array-group",
+          "array-includes",
+          "array-of",
+          "fetch",
+          "functions",
+          "json",
+          "number",
+          "object-hasown",
+          "object-object",
+          "promise",
+          "promise-allsettled",
+          "promise-any",
+          "promise-finally",
+          "promise-try",
+          "promise-withresolvers",
+          "proxy-reflect",
+          "regexp",
+          "regexp-escape",
+          "set-methods",
+          "string-codepoint",
+          "string-includes",
+          "string-pad",
+          "string-raw",
+          "string-repeat",
+          "string-startsends-with",
+          "string-trim-leftright",
+          "string-trim-startend",
+          "symbol",
+          "url",
+          "url-canparse"
+        ]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

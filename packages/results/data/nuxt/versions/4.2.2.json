@@ -186,6 +186,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/_nuxt/Bbt7u3Yd.js",
+        "size": { "value": 150799, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

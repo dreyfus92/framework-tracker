@@ -140,6 +140,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/assets/main-C0G-JcG9.js",
+        "size": { "value": 328434, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing", "object-object"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

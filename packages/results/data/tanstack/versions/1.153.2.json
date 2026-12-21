@@ -193,6 +193,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/assets/main-Cfo9X8K-.js",
+        "size": { "value": 330794, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing", "object-object"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

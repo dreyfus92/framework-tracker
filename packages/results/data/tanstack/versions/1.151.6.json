@@ -140,6 +140,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/assets/main-Bv-4mILF.js",
+        "size": { "value": 328163, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing", "object-object"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

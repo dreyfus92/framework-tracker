@@ -145,6 +145,7 @@
     "baselineFeatureCount": { "value": 0, "unit": "count" },
     "baselineFeatures": []
   },
+  "polyfills": { "project": "starter", "name": "polyfills", "files": [] },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

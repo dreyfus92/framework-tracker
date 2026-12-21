@@ -188,6 +188,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "client/assets/chunk-QUQL4437-NLZyt6bt.js",
+        "size": { "value": 127326, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["class-syntax"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

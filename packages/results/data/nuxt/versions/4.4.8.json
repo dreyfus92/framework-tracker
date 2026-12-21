@@ -137,6 +137,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/_nuxt/Dy_YsPkW.js",
+        "size": { "value": 158671, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

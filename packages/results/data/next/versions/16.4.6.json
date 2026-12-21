@@ -495,6 +495,77 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "static/chunks/0b7nyo2d8rt_1.js",
+        "size": { "value": 229072, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": [
+          "array-at",
+          "array-flat",
+          "object-hasown",
+          "object-object",
+          "promise-finally",
+          "string-trim-startend",
+          "symbol",
+          "url-canparse"
+        ]
+      },
+      {
+        "file": "static/chunks/0cz1d0mv5g_q7.js",
+        "size": { "value": 112594, "unit": "bytes" },
+        "oldBrowsersOnly": true,
+        "features": [
+          "array",
+          "array-at",
+          "array-copywithin",
+          "array-fill",
+          "array-find",
+          "array-flat",
+          "array-from",
+          "array-group",
+          "array-includes",
+          "array-of",
+          "fetch",
+          "functions",
+          "json",
+          "number",
+          "object-hasown",
+          "object-object",
+          "promise",
+          "promise-allsettled",
+          "promise-any",
+          "promise-finally",
+          "promise-try",
+          "promise-withresolvers",
+          "proxy-reflect",
+          "regexp",
+          "regexp-escape",
+          "set-methods",
+          "string-codepoint",
+          "string-includes",
+          "string-pad",
+          "string-raw",
+          "string-repeat",
+          "string-startsends-with",
+          "string-trim-leftright",
+          "string-trim-startend",
+          "symbol",
+          "url",
+          "url-canparse"
+        ]
+      },
+      {
+        "file": "static/chunks/1yafvg9punn2-.js",
+        "size": { "value": 22472, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["object-object"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

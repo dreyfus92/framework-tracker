@@ -180,6 +180,7 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": { "project": "starter", "name": "polyfills", "files": [] },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

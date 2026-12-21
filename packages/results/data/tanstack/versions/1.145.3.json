@@ -192,6 +192,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/assets/main-CXMsdi9v.js",
+        "size": { "value": 324078, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing", "object-object"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

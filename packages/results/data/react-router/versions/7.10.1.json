@@ -187,6 +187,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "client/assets/chunk-WWGJGFF6-DaTaPSdi.js",
+        "size": { "value": 120268, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["class-syntax"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",

@@ -140,6 +140,18 @@
       { "id": "xhr", "status": "high", "year": 2015 }
     ]
   },
+  "polyfills": {
+    "project": "starter",
+    "name": "polyfills",
+    "files": [
+      {
+        "file": "public/assets/main-BY8jTmO9.js",
+        "size": { "value": 331590, "unit": "bytes" },
+        "oldBrowsersOnly": false,
+        "features": ["nullish-coalescing"]
+      }
+    ]
+  },
   "minimumNodeVersion": {
     "project": "starter",
     "name": "minimumNodeVersion",
