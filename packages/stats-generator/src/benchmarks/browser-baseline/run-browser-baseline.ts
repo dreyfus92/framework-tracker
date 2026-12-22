@@ -20,7 +20,8 @@ import type { TestConfig } from '../../types.ts'
 const BASELINE_HOST = getHost()
 const BASELINE_PORT = 3004
 
-const SOURCE_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte,css}'
+const JS_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte}'
+const APP_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte,css}'
 // Browsers skip these features without breaking the page.
 const SAFE_FEATURE_IDS = [
   'cursor',
@@ -33,11 +34,11 @@ const SAFE_FEATURE_IDS = [
   'display-contents',
 ]
 
-async function stageBrowserBuildFiles(buildOutputPath: string) {
-  const browserSourceFiles = await findBrowserFiles(
-    buildOutputPath,
-    SOURCE_FILE_GLOB,
-  )
+async function stageBrowserBuildFiles(
+  buildOutputPath: string,
+  fileGlob: string,
+) {
+  const browserSourceFiles = await findBrowserFiles(buildOutputPath, fileGlob)
   const scanDir = await mkdtemp(join(tmpdir(), 'framework-browser-baseline-'))
 
   for (const file of browserSourceFiles) {
@@ -52,14 +53,16 @@ async function stageBrowserBuildFiles(buildOutputPath: string) {
   }
 }
 
-/** Scans the browser build files, and the HTML the server sent if given. */
+/** Scans the built JS. For an app, also the built CSS and the HTML it served. */
 export async function scanBaselineFeatures(
   packageName: string,
   buildOutputPath: string,
   servedHtml?: string,
 ) {
-  const { scanDir, copiedFileCount } =
-    await stageBrowserBuildFiles(buildOutputPath)
+  const { scanDir, copiedFileCount } = await stageBrowserBuildFiles(
+    buildOutputPath,
+    servedHtml === undefined ? JS_FILE_GLOB : APP_FILE_GLOB,
+  )
 
   try {
     if (servedHtml !== undefined)
@@ -157,7 +160,7 @@ async function fetchServedHtml(project: TestConfig, path: string) {
   }
 }
 
-/** Scans a project's browser build, and the HTML it serves at `pagePath` if given. */
+/** Scans a project's built JS, plus its CSS and the HTML at `pagePath` if given. */
 export async function runBrowserBaseline(
   project: TestConfig,
   pagePath?: string,

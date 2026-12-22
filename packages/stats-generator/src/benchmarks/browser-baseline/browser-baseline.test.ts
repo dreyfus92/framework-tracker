@@ -5,14 +5,14 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { scanBaselineFeatures } from './run-browser-baseline.ts'
 
-test('scans the browser js and css files in one result', async (t) => {
+test('scans only the browser js files of a framework', async (t) => {
   const build = await mkdtemp(join(tmpdir(), 'browser-baseline-test-'))
   t.after(() => rm(build, { recursive: true, force: true }))
   const files = {
     'assets/app.js': 'structuredClone({})',
     'assets/app.css': '.a { display: grid }',
     'index.html': '<style>.b { aspect-ratio: 1 }</style>',
-    'server/app.css': '.c { container-type: inline-size }',
+    'server/app.js': 'Object.groupBy([], String)',
   }
   for (const [file, content] of Object.entries(files)) {
     await mkdir(dirname(join(build, file)), { recursive: true })
@@ -23,11 +23,11 @@ test('scans the browser js and css files in one result', async (t) => {
 
   assert.deepEqual(
     result.baselineFeatures.map(({ id }) => id),
-    ['display', 'grid', 'selectors', 'structured-clone'],
+    ['structured-clone'],
   )
 })
 
-test('leaves out css features that browsers skip safely', async (t) => {
+test('leaves out app features that browsers skip safely', async (t) => {
   const build = await mkdtemp(join(tmpdir(), 'browser-baseline-test-'))
   t.after(() => rm(build, { recursive: true, force: true }))
   await writeFile(
@@ -35,14 +35,14 @@ test('leaves out css features that browsers skip safely', async (t) => {
     '.a { cursor: pointer; display: grid }',
   )
 
-  const result = await scanBaselineFeatures('starter-test', build)
-  const ids = result.baselineFeatures.map(({ id }) => id)
+  const { baselineFeatures } = await scanBaselineFeatures('app-test', build, '')
+  const ids = baselineFeatures.map(({ id }) => id)
 
   assert.ok(ids.includes('grid'))
   assert.ok(!ids.includes('cursor'))
 })
 
-test('scans the served html along with the build files', async (t) => {
+test('scans the served html of an app along with its css', async (t) => {
   const build = await mkdtemp(join(tmpdir(), 'browser-baseline-test-'))
   t.after(() => rm(build, { recursive: true, force: true }))
   await writeFile(join(build, 'app.css'), '.a { display: grid }')
