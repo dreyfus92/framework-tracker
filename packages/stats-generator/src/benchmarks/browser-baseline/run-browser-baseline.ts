@@ -12,14 +12,16 @@ import {
 import { findBrowserFiles } from '../shared/browser-build-files.ts'
 
 const SOURCE_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte,css}'
-// Browsers skip these CSS features without breaking the page.
-const SAFE_CSS_FEATURE_IDS = [
+// Browsers skip these features without breaking the page.
+const SAFE_FEATURE_IDS = [
   'cursor',
   'resize',
   'font-family-ui',
   'clip',
   'font-metric-overrides',
   'background-clip-text',
+  'fetch-priority',
+  'display-contents',
 ]
 
 async function stageBrowserBuildFiles(buildOutputPath: string) {
@@ -76,8 +78,8 @@ export async function scanBaselineFeatures(
       'app-tanstack-start-react',
       'app-void',
     ].includes(packageName)
-      ? [...SAFE_CSS_FEATURE_IDS, 'temporal']
-      : SAFE_CSS_FEATURE_IDS
+      ? [...SAFE_FEATURE_IDS, 'temporal']
+      : SAFE_FEATURE_IDS
     for (const features of featuresByFile.values()) {
       for (const feature of features) {
         if (ignoredFeatureIds.includes(feature.id)) features.delete(feature)
