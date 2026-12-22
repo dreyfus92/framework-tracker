@@ -309,10 +309,11 @@ while resolving peers for only the selected packages.
 
 - The scanner uses
   [baseline-detector](https://github.com/43081j/baseline-detector) to statically
-  analyze JavaScript and CSS from each starter package's browser-facing
-  production build output.
+  analyze JavaScript from each starter package's browser-facing production build
+  output. CSS and HTML are not scanned, because in a starter they mostly come from
+  the template. [App Baseline](#app-baseline) covers them.
 - The scan includes source-like files that baseline-detector supports from the
-  production build output, including JavaScript, TypeScript, CSS, Vue, and Svelte
+  production build output, including JavaScript, TypeScript, Vue, and Svelte
   files. Known server, cache, trace, type, and build-tool output is excluded.
 - Void's browser baseline scan uses
   `.cloudflare/output/v1/workers/default/assets`, which contains only the client
@@ -326,16 +327,12 @@ while resolving peers for only the selected packages.
   on, or blank if any detected feature is not yet Baseline.
 - Features is the number of unique web platform feature IDs detected in the
   browser-facing build output.
-- Features that browsers skip without breaking the page are excluded:
-  `cursor`, `resize`, `font-family-ui`, `clip`, `font-metric-overrides`,
-  `background-clip-text`, `fetch-priority`, and `display-contents`. The list is
-  `SAFE_FEATURE_IDS` in
-  [`run-browser-baseline.ts`](https://github.com/e18e/framework-performance/blob/main/packages/stats-generator/src/benchmarks/browser-baseline/run-browser-baseline.ts).
 - For Nuxt, SvelteKit, TanStack Start, and Void, the `temporal` feature is
-  temporarily excluded in the same file. These starters bundle optional Temporal
-  serialization support (devalue in Nuxt, SvelteKit, and Void, seroval in
-  TanStack Start), but their application code does not serialize Temporal
-  values.
+  temporarily excluded in
+  [`run-browser-baseline.ts`](https://github.com/e18e/framework-performance/blob/main/packages/stats-generator/src/benchmarks/browser-baseline/run-browser-baseline.ts).
+  These starters bundle optional Temporal serialization support (devalue in
+  Nuxt, SvelteKit, and Void, seroval in TanStack Start), but their application
+  code does not serialize Temporal values.
 
 ### Minimum Node Version
 
@@ -513,16 +510,20 @@ the Chrome trace that Lighthouse records for the interaction step.
 ### App Baseline
 
 - This scan finds the browser features that the same app needs when each
-  framework builds it. It uses the scanner, statuses, and excluded features
-  described in [Browser Baseline](#browser-baseline), on each `app-*` package
-  instead of the starter.
+  framework builds it. It uses the scanner and statuses described in
+  [Browser Baseline](#browser-baseline), on each `app-*` package instead of the
+  starter.
 - It covers the JavaScript and CSS in the browser-facing production build output
   and the HTML that the production server returns for `/initial-load`, including
   inline styles and scripts.
 - Every app uses our shared stylesheet, so the CSS features in it count for every
   framework. The newest of them sets the earliest year that any app can get.
-- The `temporal` feature is also excluded for Solid, because its app bundles
-  seroval.
+- Features that browsers skip without breaking the page are excluded:
+  `cursor`, `resize`, `font-family-ui`, `clip`, `font-metric-overrides`,
+  `background-clip-text`, `fetch-priority`, and `display-contents`. The list is
+  `SAFE_FEATURE_IDS` in the same file as the `temporal` exclusion.
+- The `temporal` feature is excluded for the same frameworks, and for Solid,
+  because its app bundles seroval.
 
 ### Server Side Throughput Tests
 
