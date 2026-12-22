@@ -490,11 +490,17 @@ jobs:
       - name: Run initial load benchmark
         run: pnpm --filter @framework-performance/stats-generator run:ssr-initial-load ${{ matrix.framework.name }}
 
+      - name: Scan the app for browser baseline requirements
+        if: contains(matrix.framework.measurements, 'appBaseline')
+        run: pnpm --filter @framework-performance/stats-generator run:app-baseline ${{ matrix.framework.name }}
+
       - name: Upload initial load stats
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ssrInitialLoad-stats-${{ matrix.framework.name }}
-          path: packages/${{ matrix.framework.package }}/ssrInitialLoad-stats.json
+          path: |
+            packages/${{ matrix.framework.package }}/ssrInitialLoad-stats.json
+            packages/${{ matrix.framework.package }}/appBaseline-stats.json
           retention-days: 1
           if-no-files-found: error
 

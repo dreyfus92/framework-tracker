@@ -167,6 +167,11 @@ export const BrowserBaselineBenchmark = BaseBenchmark.extend({
   ),
 })
 
+export const AppBaselineBenchmark = BrowserBaselineBenchmark.extend({
+  project: z.literal('app'),
+  name: z.literal('appBaseline'),
+})
+
 export const PolyfillsBenchmark = BaseBenchmark.extend({
   project: z.literal('starter'),
   name: z.literal('polyfills'),
@@ -406,6 +411,7 @@ const BenchmarkResults = z.object({
   devServerStartUpDuration: DevServerStartupBenchmark.optional(),
   coreJS: CoreJsBenchmark.optional(),
   browserBaseline: BrowserBaselineBenchmark.optional(),
+  appBaseline: AppBaselineBenchmark.optional(),
   polyfills: PolyfillsBenchmark.optional(),
   minimumNodeVersion: MinimumNodeVersionBenchmark.optional(),
   csrLighthouse: CSRLighthouseBenchmark.optional(),

@@ -1,5 +1,5 @@
 import { BrowserBaselineBenchmark } from '@framework-performance/results/benchmark-schemas'
-import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import {
@@ -41,14 +41,19 @@ async function stageBrowserBuildFiles(buildOutputPath: string) {
   }
 }
 
-export async function runBrowserBaseline(
+/** Scans the browser build files, and the HTML the server sent if given. */
+export async function scanBaselineFeatures(
   packageName: string,
   buildOutputPath: string,
+  servedHtml?: string,
 ) {
   const { scanDir, copiedFileCount } =
     await stageBrowserBuildFiles(buildOutputPath)
 
   try {
+    if (servedHtml !== undefined)
+      await writeFile(join(scanDir, 'index.html'), servedHtml)
+
     console.info(
       `Scanning browser baseline features in ${packageName} build output...\n`,
     )
@@ -56,14 +61,20 @@ export async function runBrowserBaseline(
     console.info(`  Staged ${copiedFileCount} browser source file(s).`)
 
     const featuresByFile = await detectFeatures({ cwd: scanDir })
-    // These starters bundle optional Temporal serialization support (devalue
-    // in Nuxt/SvelteKit, seroval in TanStack Start). Their application code
-    // does not serialize Temporal values, so this is not a browser requirement.
+    // These packages bundle optional Temporal serialization support (devalue in
+    // Nuxt/SvelteKit/Void, seroval in Solid/TanStack Start). Their application
+    // code does not serialize Temporal values, so this is not a browser
+    // requirement.
     const ignoredFeatureIds = [
       'starter-nuxt',
       'starter-sveltekit',
       'starter-tanstack-start-react',
       'starter-void',
+      'app-nuxt',
+      'app-solid',
+      'app-sveltekit',
+      'app-tanstack-start-react',
+      'app-void',
     ].includes(packageName)
       ? [...SAFE_CSS_FEATURE_IDS, 'temporal']
       : SAFE_CSS_FEATURE_IDS
@@ -83,9 +94,7 @@ export async function runBrowserBaseline(
       featureIds.length === 0
         ? null
         : detectBaselineTargetForFeatures(featuresByFile)
-    const stats = BrowserBaselineBenchmark.parse({
-      project: 'starter',
-      name: 'browserBaseline',
+    const stats = {
       baselineStatus: target?.status ?? null,
       baselineYear:
         target === null ? null : detectBaselineYearForFeatures(featuresByFile),
@@ -96,7 +105,7 @@ export async function runBrowserBaseline(
         status: baselineStatusOf(id),
         year: yearOf(id),
       })),
-    })
+    }
 
     const label =
       stats.baselineStatus === null
@@ -113,4 +122,15 @@ export async function runBrowserBaseline(
   } finally {
     await rm(scanDir, { recursive: true, force: true })
   }
+}
+
+export async function runBrowserBaseline(
+  packageName: string,
+  buildOutputPath: string,
+) {
+  return BrowserBaselineBenchmark.parse({
+    project: 'starter',
+    name: 'browserBaseline',
+    ...(await scanBaselineFeatures(packageName, buildOutputPath)),
+  })
 }

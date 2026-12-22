@@ -3,7 +3,10 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
-import { runBrowserBaseline } from './run-browser-baseline.ts'
+import {
+  runBrowserBaseline,
+  scanBaselineFeatures,
+} from './run-browser-baseline.ts'
 
 test('scans the browser js and css files in one result', async (t) => {
   const build = await mkdtemp(join(tmpdir(), 'browser-baseline-test-'))
@@ -40,4 +43,20 @@ test('leaves out css features that browsers skip safely', async (t) => {
 
   assert.ok(ids.includes('grid'))
   assert.ok(!ids.includes('cursor'))
+})
+
+test('scans the served html along with the build files', async (t) => {
+  const build = await mkdtemp(join(tmpdir(), 'browser-baseline-test-'))
+  t.after(() => rm(build, { recursive: true, force: true }))
+  await writeFile(join(build, 'app.css'), '.a { display: grid }')
+
+  const { baselineFeatures } = await scanBaselineFeatures(
+    'app-test',
+    build,
+    '<dialog></dialog>',
+  )
+  const ids = baselineFeatures.map(({ id }) => id)
+
+  assert.ok(ids.includes('grid'))
+  assert.ok(ids.includes('dialog'))
 })
