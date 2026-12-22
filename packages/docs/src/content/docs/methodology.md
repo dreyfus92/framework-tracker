@@ -309,10 +309,10 @@ while resolving peers for only the selected packages.
 
 - The scanner uses
   [baseline-detector](https://github.com/43081j/baseline-detector) to statically
-  analyze JavaScript from each starter package's browser-facing production build
-  output.
+  analyze JavaScript and CSS from each starter package's browser-facing
+  production build output.
 - The scan includes source-like files that baseline-detector supports from the
-  production build output, including JavaScript, TypeScript, Vue, and Svelte
+  production build output, including JavaScript, TypeScript, CSS, Vue, and Svelte
   files. Known server, cache, trace, type, and build-tool output is excluded.
 - Void's browser baseline scan uses
   `.cloudflare/output/v1/workers/default/assets`, which contains only the client
@@ -326,10 +326,16 @@ while resolving peers for only the selected packages.
   on, or blank if any detected feature is not yet Baseline.
 - Features is the number of unique web platform feature IDs detected in the
   browser-facing build output.
-- For Nuxt, SvelteKit, and TanStack Start, the `temporal` feature is temporarily
-  excluded. These starters bundle optional Temporal serialization support
-  (devalue in Nuxt and SvelteKit, seroval in TanStack Start), but their
-  application code does not serialize Temporal values.
+- Features that browsers skip without breaking the page are excluded:
+  `cursor`, `resize`, `font-family-ui`, `clip`, `font-metric-overrides`,
+  `background-clip-text`, `fetch-priority`, and `display-contents`. The list is
+  `SAFE_FEATURE_IDS` in
+  [`run-browser-baseline.ts`](https://github.com/e18e/framework-performance/blob/main/packages/stats-generator/src/benchmarks/browser-baseline/run-browser-baseline.ts).
+- For Nuxt, SvelteKit, TanStack Start, and Void, the `temporal` feature is
+  temporarily excluded in the same file. These starters bundle optional Temporal
+  serialization support (devalue in Nuxt, SvelteKit, and Void, seroval in
+  TanStack Start), but their application code does not serialize Temporal
+  values.
 
 ### Minimum Node Version
 
@@ -503,6 +509,20 @@ the Chrome trace that Lighthouse records for the interaction step.
   Other combines images, media, fonts, and the remaining resource category.
 - The total includes each resource category once. Lighthouse's third-party row
   overlaps those categories and is excluded from the stacks.
+
+### App Baseline
+
+- This scan finds the browser features that the same app needs when each
+  framework builds it. It uses the scanner, statuses, and excluded features
+  described in [Browser Baseline](#browser-baseline), on each `app-*` package
+  instead of the starter.
+- It covers the JavaScript and CSS in the browser-facing production build output
+  and the HTML that the production server returns for `/initial-load`, including
+  inline styles and scripts.
+- Every app uses our shared stylesheet, so the CSS features in it count for every
+  framework. The newest of them sets the earliest year that any app can get.
+- The `temporal` feature is also excluded for Solid, because its app bundles
+  seroval.
 
 ### Server Side Throughput Tests
 
