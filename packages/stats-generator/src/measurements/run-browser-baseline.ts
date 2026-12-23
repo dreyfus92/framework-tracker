@@ -1,5 +1,5 @@
+import { BrowserBaselineBenchmark } from '@framework-performance/results/benchmark-schemas'
 import { runBrowserBaseline } from '../benchmarks/browser-baseline/run-browser-baseline.ts'
-import { browserBuildPath } from '../benchmarks/shared/browser-build-files.ts'
 import {
   getBenchmarkContext,
   requireMeasurements,
@@ -12,10 +12,11 @@ async function main() {
     project: 'starter',
   })
   requireMeasurements(framework, ['browserBaseline'])
-  const browserBaseline = await runBrowserBaseline(
-    packageName,
-    browserBuildPath(packageName, projectConfig),
-  )
+  const browserBaseline = BrowserBaselineBenchmark.parse({
+    project: 'starter',
+    name: 'browserBaseline',
+    ...(await runBrowserBaseline(projectConfig)),
+  })
 
   const outputPath = benchmarkOutputPath(
     packageName,

@@ -1,4 +1,3 @@
-import { BrowserBaselineBenchmark } from '@framework-performance/results/benchmark-schemas'
 import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,7 +8,17 @@ import {
   detectFeatures,
   yearOf,
 } from 'baseline-detector'
-import { findBrowserFiles } from '../shared/browser-build-files.ts'
+import { startBenchmarkServer } from '../../app-servers/benchmark-server.ts'
+import { getHost } from '../../app-servers/common.ts'
+import {
+  browserBuildPath,
+  findBrowserFiles,
+} from '../shared/browser-build-files.ts'
+
+import type { TestConfig } from '../../types.ts'
+
+const BASELINE_HOST = getHost()
+const BASELINE_PORT = 3004
 
 const SOURCE_FILE_GLOB = '**/*.{js,jsx,mjs,cjs,ts,mts,cts,tsx,vue,svelte,css}'
 // Browsers skip these features without breaking the page.
@@ -126,13 +135,38 @@ export async function scanBaselineFeatures(
   }
 }
 
+async function fetchServedHtml(project: TestConfig, path: string) {
+  if (!project.serveScript) {
+    throw new Error(`Serve script is not configured for ${project.package}`)
+  }
+
+  const killServer = await startBenchmarkServer(
+    { package: project.package, serveScript: project.serveScript },
+    { host: BASELINE_HOST, port: BASELINE_PORT, readinessPath: path },
+  )
+  try {
+    const response = await fetch(
+      `http://${BASELINE_HOST}:${BASELINE_PORT}${path}`,
+    )
+    if (!response.ok) {
+      throw new Error(`${path} responded with ${response.status}`)
+    }
+    return await response.text()
+  } finally {
+    await killServer()
+  }
+}
+
+/** Scans a project's browser build, and the HTML it serves at `pagePath` if given. */
 export async function runBrowserBaseline(
-  packageName: string,
-  buildOutputPath: string,
+  project: TestConfig,
+  pagePath?: string,
 ) {
-  return BrowserBaselineBenchmark.parse({
-    project: 'starter',
-    name: 'browserBaseline',
-    ...(await scanBaselineFeatures(packageName, buildOutputPath)),
-  })
+  return scanBaselineFeatures(
+    project.package,
+    browserBuildPath(project.package, project),
+    pagePath === undefined
+      ? undefined
+      : await fetchServedHtml(project, pagePath),
+  )
 }
