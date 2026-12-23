@@ -30,7 +30,9 @@ test('lists the browser files with polyfills, and who loads them', async (t) => 
       file: 'static/app.js',
       size: { value: atPolyfill.length, unit: 'bytes' },
       oldBrowsersOnly: false,
-      features: ['array-at'],
+      features: [
+        { id: 'array-at', compatKeys: ['javascript.builtins.Array.at'] },
+      ],
     },
     {
       file: 'static/legacy.js',
@@ -39,7 +41,13 @@ test('lists the browser files with polyfills, and who loads them', async (t) => 
         unit: 'bytes',
       },
       oldBrowsersOnly: true,
-      features: ['array-at', 'object-hasown'],
+      features: [
+        { id: 'array-at', compatKeys: ['javascript.builtins.Array.at'] },
+        {
+          id: 'object-hasown',
+          compatKeys: ['javascript.builtins.Object.hasOwn'],
+        },
+      ],
     },
   ])
 })

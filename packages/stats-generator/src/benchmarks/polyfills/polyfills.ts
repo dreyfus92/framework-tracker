@@ -33,8 +33,9 @@ export async function findPolyfills(
   for (const file of files.sort()) {
     const source = await readFile(join(buildOutputPath, file), 'utf8')
     const features = [...detectPolyfills(source)]
-      .filter((feature) => !ignoredFeatures.includes(feature))
-      .sort()
+      .filter(([id]) => !ignoredFeatures.includes(id))
+      .map(([id, compatKeys]) => ({ id, compatKeys: [...compatKeys].sort() }))
+      .sort((a, b) => a.id.localeCompare(b.id))
     if (features.length === 0) continue
     found.push({
       file,

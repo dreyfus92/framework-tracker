@@ -182,7 +182,10 @@ export const PolyfillsBenchmark = BaseBenchmark.extend({
       size: createValueWithUnit('bytes', z.number().int().nonnegative()),
       // Loaded with `<script nomodule>`, which browsers with modules skip
       oldBrowsersOnly: z.boolean(),
-      features: z.array(z.string()),
+      // `compatKeys` says which parts of the feature, e.g. `Object.fromEntries`
+      features: z.array(
+        z.object({ id: z.string(), compatKeys: z.array(z.string()) }),
+      ),
     }),
   ),
 })

@@ -27,7 +27,7 @@ export async function runPolyfills(
 
   for (const { file, size, oldBrowsersOnly, features } of stats.files) {
     console.info(
-      `  ${file} (${(size.value / 1024).toFixed(1)} KB${oldBrowsersOnly ? ', old browsers only' : ''}): ${features.join(', ')}`,
+      `  ${file} (${(size.value / 1024).toFixed(1)} KB${oldBrowsersOnly ? ', old browsers only' : ''}): ${features.flatMap(({ compatKeys }) => compatKeys).join(', ')}`,
     )
   }
   if (stats.files.length === 0) console.info('  No polyfills detected.')
