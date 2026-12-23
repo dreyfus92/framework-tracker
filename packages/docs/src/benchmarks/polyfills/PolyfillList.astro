@@ -1,0 +1,71 @@
+---
+import { preparePolyfills } from '../../lib/polyfills'
+
+interface Props {
+  name: string
+  files: Parameters<typeof preparePolyfills>[0]
+}
+
+const { name, files } = Astro.props
+const { likelyUnneeded, stillNeeded, oldBrowsersOnly } = preparePolyfills(files)
+---
+
+{likelyUnneeded.length > 0 && (
+  <>
+    <p>
+      <strong>{name}</strong> sends these to every browser, but they are
+      probably not needed. All major browsers have supported them for at least
+      30 months:
+    </p>
+    <ul>
+      {likelyUnneeded.map((polyfill) => (
+        <li>
+          <code>{polyfill}</code>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+{stillNeeded.length > 0 && (
+  <>
+    <p>
+      <strong>{name}</strong> sends these to every browser, and some browsers
+      may still need them:
+    </p>
+    <ul>
+      {stillNeeded.map((polyfill) => (
+        <li>
+          <code>{polyfill}</code>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+{oldBrowsersOnly.length > 0 && (
+  <details>
+    <summary>
+      {name}: {oldBrowsersOnly.length} polyfills that only old browsers load
+    </summary>
+    <ul>
+      {oldBrowsersOnly.map((polyfill) => (
+        <li>
+          <code>{polyfill}</code>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+</style>
