@@ -199,7 +199,10 @@
         "file": "public/assets/main-Cfo9X8K-.js",
         "size": { "value": 330794, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing", "object-object"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] },
+          { "id": "object-object", "compatKeys": ["javascript.operators.optional_chaining"] }
+        ]
       }
     ]
   },

@@ -146,7 +146,9 @@
         "file": "public/assets/main-CvG93AlP.js",
         "size": { "value": 331459, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] }
+        ]
       }
     ]
   },

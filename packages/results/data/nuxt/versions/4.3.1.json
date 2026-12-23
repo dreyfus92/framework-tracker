@@ -140,7 +140,9 @@
         "file": "public/_nuxt/DWzVqQac.js",
         "size": { "value": 149794, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] }
+        ]
       }
     ]
   },

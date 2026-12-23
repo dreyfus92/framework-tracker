@@ -192,7 +192,9 @@
         "file": "public/_nuxt/Bbt7u3Yd.js",
         "size": { "value": 150799, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] }
+        ]
       }
     ]
   },

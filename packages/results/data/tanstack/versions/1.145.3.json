@@ -198,7 +198,10 @@
         "file": "public/assets/main-CXMsdi9v.js",
         "size": { "value": 324078, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing", "object-object"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] },
+          { "id": "object-object", "compatKeys": ["javascript.operators.optional_chaining"] }
+        ]
       }
     ]
   },

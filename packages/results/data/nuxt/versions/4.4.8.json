@@ -143,7 +143,9 @@
         "file": "public/_nuxt/Dy_YsPkW.js",
         "size": { "value": 158671, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] }
+        ]
       }
     ]
   },

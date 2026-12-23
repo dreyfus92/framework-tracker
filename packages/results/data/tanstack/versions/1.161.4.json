@@ -146,7 +146,9 @@
         "file": "public/assets/main-BY8jTmO9.js",
         "size": { "value": 331590, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["nullish-coalescing"]
+        "features": [
+          { "id": "nullish-coalescing", "compatKeys": ["javascript.operators.nullish_coalescing"] }
+        ]
       }
     ]
   },

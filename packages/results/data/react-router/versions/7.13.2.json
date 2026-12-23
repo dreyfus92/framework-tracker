@@ -194,7 +194,15 @@
         "file": "client/assets/chunk-UVKPFVEO-D8PX4pEa.js",
         "size": { "value": 125416, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["class-syntax"]
+        "features": [
+          {
+            "id": "class-syntax",
+            "compatKeys": [
+              "javascript.classes.private_class_fields",
+              "javascript.classes.private_class_methods"
+            ]
+          }
+        ]
       }
     ]
   },

@@ -485,77 +485,224 @@
         "size": { "value": 112594, "unit": "bytes" },
         "oldBrowsersOnly": true,
         "features": [
-          "array",
-          "array-at",
-          "array-copywithin",
-          "array-fill",
-          "array-find",
-          "array-flat",
-          "array-from",
-          "array-group",
-          "array-includes",
-          "array-of",
-          "fetch",
-          "functions",
-          "json",
-          "number",
-          "object-hasown",
-          "object-object",
-          "promise",
-          "promise-allsettled",
-          "promise-any",
-          "promise-finally",
-          "promise-try",
-          "promise-withresolvers",
-          "proxy-reflect",
-          "regexp",
-          "regexp-escape",
-          "set-methods",
-          "string-codepoint",
-          "string-includes",
-          "string-pad",
-          "string-raw",
-          "string-repeat",
-          "string-startsends-with",
-          "string-trim-leftright",
-          "string-trim-startend",
-          "symbol",
-          "url",
-          "url-canparse"
+          { "id": "array", "compatKeys": ["javascript.builtins.Array.concat"] },
+          { "id": "array-at", "compatKeys": ["javascript.builtins.Array.at"] },
+          { "id": "array-copywithin", "compatKeys": ["javascript.builtins.Array.copyWithin"] },
+          { "id": "array-fill", "compatKeys": ["javascript.builtins.Array.fill"] },
+          {
+            "id": "array-find",
+            "compatKeys": ["javascript.builtins.Array.find", "javascript.builtins.Array.findIndex"]
+          },
+          {
+            "id": "array-flat",
+            "compatKeys": ["javascript.builtins.Array.flat", "javascript.builtins.Array.flatMap"]
+          },
+          { "id": "array-from", "compatKeys": ["javascript.builtins.Array.from"] },
+          { "id": "array-group", "compatKeys": ["javascript.builtins.Map.groupBy"] },
+          { "id": "array-includes", "compatKeys": ["javascript.builtins.Array.includes"] },
+          { "id": "array-of", "compatKeys": ["javascript.builtins.Array.of"] },
+          {
+            "id": "fetch",
+            "compatKeys": ["api.Headers", "api.Request", "api.Response", "api.fetch"]
+          },
+          { "id": "functions", "compatKeys": ["javascript.builtins.Function.toString"] },
+          { "id": "json", "compatKeys": ["javascript.builtins.JSON.stringify"] },
+          {
+            "id": "number",
+            "compatKeys": [
+              "javascript.builtins.Number",
+              "javascript.builtins.Number.EPSILON",
+              "javascript.builtins.Number.MAX_SAFE_INTEGER",
+              "javascript.builtins.Number.MIN_SAFE_INTEGER",
+              "javascript.builtins.Number.isFinite",
+              "javascript.builtins.Number.isInteger",
+              "javascript.builtins.Number.isNaN",
+              "javascript.builtins.Number.isSafeInteger",
+              "javascript.builtins.Number.parseFloat",
+              "javascript.builtins.Number.parseInt"
+            ]
+          },
+          { "id": "object-hasown", "compatKeys": ["javascript.builtins.Object.hasOwn"] },
+          {
+            "id": "object-object",
+            "compatKeys": [
+              "javascript.builtins.Object.assign",
+              "javascript.builtins.Object.create",
+              "javascript.builtins.Object.defineProperties",
+              "javascript.builtins.Object.defineProperty",
+              "javascript.builtins.Object.entries",
+              "javascript.builtins.Object.getOwnPropertyDescriptor",
+              "javascript.builtins.Object.getOwnPropertyDescriptors",
+              "javascript.builtins.Object.getOwnPropertyNames",
+              "javascript.builtins.Object.getOwnPropertySymbols",
+              "javascript.builtins.Object.is",
+              "javascript.builtins.Object.keys",
+              "javascript.builtins.Object.values"
+            ]
+          },
+          {
+            "id": "promise",
+            "compatKeys": [
+              "javascript.builtins.Promise",
+              "javascript.builtins.Promise.all",
+              "javascript.builtins.Promise.catch",
+              "javascript.builtins.Promise.race",
+              "javascript.builtins.Promise.reject",
+              "javascript.builtins.Promise.resolve"
+            ]
+          },
+          { "id": "promise-allsettled", "compatKeys": ["javascript.builtins.Promise.allSettled"] },
+          {
+            "id": "promise-any",
+            "compatKeys": ["javascript.builtins.AggregateError", "javascript.builtins.Promise.any"]
+          },
+          { "id": "promise-finally", "compatKeys": ["javascript.builtins.Promise.finally"] },
+          { "id": "promise-try", "compatKeys": ["javascript.builtins.Promise.try"] },
+          {
+            "id": "promise-withresolvers",
+            "compatKeys": ["javascript.builtins.Promise.withResolvers"]
+          },
+          {
+            "id": "proxy-reflect",
+            "compatKeys": [
+              "javascript.builtins.Reflect",
+              "javascript.builtins.Reflect.apply",
+              "javascript.builtins.Reflect.construct",
+              "javascript.builtins.Reflect.defineProperty",
+              "javascript.builtins.Reflect.deleteProperty",
+              "javascript.builtins.Reflect.get",
+              "javascript.builtins.Reflect.getOwnPropertyDescriptor",
+              "javascript.builtins.Reflect.getPrototypeOf",
+              "javascript.builtins.Reflect.has",
+              "javascript.builtins.Reflect.isExtensible",
+              "javascript.builtins.Reflect.ownKeys",
+              "javascript.builtins.Reflect.preventExtensions",
+              "javascript.builtins.Reflect.set",
+              "javascript.builtins.Reflect.setPrototypeOf"
+            ]
+          },
+          {
+            "id": "regexp",
+            "compatKeys": ["javascript.builtins.RegExp.exec", "javascript.builtins.RegExp.test"]
+          },
+          { "id": "regexp-escape", "compatKeys": ["javascript.builtins.RegExp.escape"] },
+          {
+            "id": "set-methods",
+            "compatKeys": [
+              "javascript.builtins.Set.difference",
+              "javascript.builtins.Set.intersection",
+              "javascript.builtins.Set.isDisjointFrom",
+              "javascript.builtins.Set.isSubsetOf",
+              "javascript.builtins.Set.isSupersetOf",
+              "javascript.builtins.Set.symmetricDifference",
+              "javascript.builtins.Set.union"
+            ]
+          },
+          {
+            "id": "string-codepoint",
+            "compatKeys": [
+              "javascript.builtins.String.codePointAt",
+              "javascript.builtins.String.fromCodePoint"
+            ]
+          },
+          { "id": "string-includes", "compatKeys": ["javascript.builtins.String.includes"] },
+          {
+            "id": "string-pad",
+            "compatKeys": [
+              "javascript.builtins.String.padEnd",
+              "javascript.builtins.String.padStart"
+            ]
+          },
+          { "id": "string-raw", "compatKeys": ["javascript.builtins.String.raw"] },
+          { "id": "string-repeat", "compatKeys": ["javascript.builtins.String.repeat"] },
+          {
+            "id": "string-startsends-with",
+            "compatKeys": [
+              "javascript.builtins.String.endsWith",
+              "javascript.builtins.String.startsWith"
+            ]
+          },
+          {
+            "id": "string-trim-leftright",
+            "compatKeys": [
+              "javascript.builtins.String.trimLeft",
+              "javascript.builtins.String.trimRight"
+            ]
+          },
+          {
+            "id": "string-trim-startend",
+            "compatKeys": [
+              "javascript.builtins.String.trimEnd",
+              "javascript.builtins.String.trimStart"
+            ]
+          },
+          {
+            "id": "symbol",
+            "compatKeys": [
+              "javascript.builtins.Symbol",
+              "javascript.builtins.Symbol.for",
+              "javascript.builtins.Symbol.keyFor"
+            ]
+          },
+          {
+            "id": "url",
+            "compatKeys": [
+              "api.URL",
+              "api.URL.parse_static",
+              "api.URL.toJSON",
+              "api.URLSearchParams"
+            ]
+          },
+          { "id": "url-canparse", "compatKeys": ["api.URL.canParse_static"] }
         ]
       },
       {
         "file": "static/chunks/0e39tuxcscz74.js",
         "size": { "value": 57735, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["object-object"]
+        "features": [
+          { "id": "object-object", "compatKeys": ["javascript.operators.optional_chaining"] }
+        ]
       },
       {
         "file": "static/chunks/1p1kl22mvpyay.js",
         "size": { "value": 227319, "unit": "bytes" },
         "oldBrowsersOnly": false,
         "features": [
-          "array-at",
-          "array-flat",
-          "object-hasown",
-          "object-object",
-          "promise-finally",
-          "string-trim-startend",
-          "symbol",
-          "url-canparse"
+          { "id": "array-at", "compatKeys": ["javascript.builtins.Array.at"] },
+          {
+            "id": "array-flat",
+            "compatKeys": ["javascript.builtins.Array.flat", "javascript.builtins.Array.flatMap"]
+          },
+          { "id": "object-hasown", "compatKeys": ["javascript.builtins.Object.hasOwn"] },
+          { "id": "object-object", "compatKeys": ["javascript.builtins.Object.fromEntries"] },
+          { "id": "promise-finally", "compatKeys": ["javascript.builtins.Promise.finally"] },
+          {
+            "id": "string-trim-startend",
+            "compatKeys": [
+              "javascript.builtins.String.trimEnd",
+              "javascript.builtins.String.trimStart"
+            ]
+          },
+          { "id": "symbol", "compatKeys": ["javascript.builtins.Symbol.description"] },
+          { "id": "url-canparse", "compatKeys": ["api.URL.canParse_static"] }
         ]
       },
       {
         "file": "static/chunks/2tahducxvow2-.js",
         "size": { "value": 22582, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["object-object"]
+        "features": [
+          { "id": "object-object", "compatKeys": ["javascript.operators.optional_chaining"] }
+        ]
       },
       {
         "file": "static/chunks/31-mc2hhe24ku.js",
         "size": { "value": 196294, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["object-object"]
+        "features": [
+          { "id": "object-object", "compatKeys": ["javascript.operators.optional_chaining"] }
+        ]
       }
     ]
   },

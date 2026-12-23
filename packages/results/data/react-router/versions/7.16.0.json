@@ -194,7 +194,15 @@
         "file": "client/assets/chunk-QUQL4437-NLZyt6bt.js",
         "size": { "value": 127326, "unit": "bytes" },
         "oldBrowsersOnly": false,
-        "features": ["class-syntax"]
+        "features": [
+          {
+            "id": "class-syntax",
+            "compatKeys": [
+              "javascript.classes.private_class_fields",
+              "javascript.classes.private_class_methods"
+            ]
+          }
+        ]
       }
     ]
   },
