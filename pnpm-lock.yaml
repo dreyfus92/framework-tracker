@@ -113,8 +113,8 @@ importers:
   packages/stats-generator:
     dependencies:
       '@e18e/web-features-polyfills':
-        specifier: 0.1.0-pre.0
-        version: 0.1.0-pre.0
+        specifier: 0.2.0
+        version: 0.2.0
       '@framework-performance/results':
         specifier: workspace:*
         version: link:../results
@@ -660,8 +660,8 @@ packages:
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
 
-  '@e18e/web-features-polyfills@0.1.0-pre.0':
-    resolution: {integrity: sha512-1bas1lk60+FMEVIEvnU2j6r928odtyC8Zw6D63lwS/30+1Nt38KcrCUdORzfwGI3F9+5Vl9tY+rN5N/e54eRbw==}
+  '@e18e/web-features-polyfills@0.2.0':
+    resolution: {integrity: sha512-yjxTNlRugZUlCnL1E1los2ZFuPtcs78uJer7HzRGHiXNkiwZHpX7R2nubBirq4euX3UnbR+hsBirQBfKPCnHkg==}
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -4849,7 +4849,7 @@ snapshots:
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
-  '@e18e/web-features-polyfills@0.1.0-pre.0':
+  '@e18e/web-features-polyfills@0.2.0':
     dependencies:
       '@ast-grep/napi': 0.51.4
 
