@@ -6,6 +6,7 @@ import type {
 } from './types'
 import { prepareInitialLoadResources } from './initial-load'
 import { formatValue } from './chart'
+import { formatBaselineFeatures } from './baseline-features'
 import { frameworksConfig } from '@framework-performance/results/frameworks-config'
 import { getCollection } from 'astro:content'
 import { formatTimeMs, getFrameworkSlug } from './utils'
@@ -242,13 +243,6 @@ export function formatBaselineStatus(
   return '—'
 }
 
-export function formatBaselineReason(
-  reason: string | string[] | null | undefined,
-): string {
-  if (Array.isArray(reason)) return reason.length > 0 ? reason.join(', ') : '—'
-  return reason ?? '—'
-}
-
 export const browserBaselineTableData = starterStats.map((f) => {
   const baseline = f.browserBaseline
   return {
@@ -258,7 +252,7 @@ export const browserBaselineTableData = starterStats.map((f) => {
       baseline?.baselineStatus,
       baseline?.baselineFeatureCount?.value,
     ),
-    feature: formatBaselineReason(baseline?.baselineReason),
+    feature: formatBaselineFeatures(baseline),
     year:
       baseline?.baselineFeatureCount?.value === 0
         ? '—'

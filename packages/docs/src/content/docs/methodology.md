@@ -322,7 +322,8 @@ while resolving peers for only the selected packages.
   detected features, set by the least supported one: widely available (in all
   major browsers for at least 30 months), newly available (in all of them, but
   for less time), or limited availability (not in all of them yet).
-- Feature is the feature ID behind a result that is not widely available.
+- Feature lists the feature IDs that set the year, or the ones that are not yet
+  Baseline when the result is limited. It names the first one and counts the rest.
 - Year is the Baseline year the project targets: the newest feature it relies
   on, or blank if any detected feature is not yet Baseline.
 - Features is the number of unique web platform feature IDs detected in the

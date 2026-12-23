@@ -1,24 +1,13 @@
 ---
-import {
-  formatBaselineReason,
-  formatBaselineStatus,
-} from '../../lib/prepare-table'
+import { formatBaselineFeatures } from '../../lib/baseline-features'
+import { formatBaselineStatus } from '../../lib/prepare-table'
 import type { BrowserBaselineBenchmark } from '@framework-performance/results/benchmark-schemas'
 import type { z } from 'astro/zod'
 import StatsTable, { type TableColumn } from '../../components/StatsTable.astro'
 
-interface BrowserBaselineTests {
-  baselineStatus?: 'high' | 'low' | false | null
-  baselineYear?: number | null
-  baselineReason?: string | string[] | null
-  baselineFeatureCount?: z.output<
-    typeof BrowserBaselineBenchmark
-  >['baselineFeatureCount']
-}
-
 interface VersionStats {
   frameworkVersion?: string
-  browserBaseline?: BrowserBaselineTests
+  browserBaseline?: z.output<typeof BrowserBaselineBenchmark>
 }
 
 interface Props {
@@ -44,7 +33,7 @@ const data = versions.flatMap((version) => {
   return {
     version: version.frameworkVersion ?? 'Unknown',
     status: formatBaselineStatus(baseline.baselineStatus, featureCount),
-    feature: formatBaselineReason(baseline.baselineReason),
+    feature: formatBaselineFeatures(baseline),
     year:
       featureCount === 0
         ? '—'
