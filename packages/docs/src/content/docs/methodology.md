@@ -298,8 +298,9 @@ while resolving peers for only the selected packages.
 - Every browser lists the polyfills in files that all browsers load. Old browsers
   counts the ones in files loaded with `<script nomodule>`, which browsers that
   support JavaScript modules skip.
-- Likely unneeded counts the polyfills sent to every browser for something that is
-  already [widely available](https://web.dev/baseline). The status comes from
+- Widely available counts the polyfills sent to every browser for something that
+  all major browsers have supported for at least 30 months, so they are probably
+  not needed. The [Baseline](https://web.dev/baseline) status comes from
   [web-features](https://github.com/web-platform-dx/web-features).
 - None means that the scanner recognized no polyfills. It knows common ones such as
   core-js, so it can miss custom code. Polyfills that an app or its other

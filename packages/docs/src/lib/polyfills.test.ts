@@ -31,23 +31,23 @@ test('lists each polyfill once with a readable name', () => {
     preparePolyfills([
       file([optionalChaining, canParse]),
       file([optionalChaining, arrayAt]),
-    ]).likelyUnneeded,
+    ]).widelyAvailable,
     ['Array.at', 'optional chaining', 'URL.canParse'],
   )
 })
 
 test('keeps polyfills that are not widely available apart', () => {
-  const { likelyUnneeded, stillNeeded } = preparePolyfills([
+  const { widelyAvailable, notWidelyAvailable } = preparePolyfills([
     file([arrayAt, unknown]),
   ])
-  assert.deepEqual(likelyUnneeded, ['Array.at'])
-  assert.deepEqual(stillNeeded, ['Array.notReal'])
+  assert.deepEqual(widelyAvailable, ['Array.at'])
+  assert.deepEqual(notWidelyAvailable, ['Array.notReal'])
 })
 
 test('keeps files for old browsers apart', () => {
   const polyfills = preparePolyfills([file([arrayAt], true)])
   assert.deepEqual(polyfills.oldBrowsersOnly, ['Array.at'])
-  assert.deepEqual(polyfills.likelyUnneeded, [])
+  assert.deepEqual(polyfills.widelyAvailable, [])
 })
 
 test('formats the table cells', () => {
@@ -58,7 +58,7 @@ test('formats the table cells', () => {
     ]),
     {
       everyBrowser: 'Array.at +2 more',
-      likelyUnneeded: '2 of 3',
+      widelyAvailable: '2 of 3',
       oldBrowsersOnly: '1',
     },
   )

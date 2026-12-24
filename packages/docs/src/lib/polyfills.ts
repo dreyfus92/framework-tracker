@@ -41,8 +41,8 @@ export function preparePolyfills(files: PolyfillFile[]) {
   const oldBrowsers = files.filter((file) => file.oldBrowsersOnly)
 
   return {
-    likelyUnneeded: polyfillNames(everyBrowser, isWidelyAvailable),
-    stillNeeded: polyfillNames(
+    widelyAvailable: polyfillNames(everyBrowser, isWidelyAvailable),
+    notWidelyAvailable: polyfillNames(
       everyBrowser,
       (id, key) => !isWidelyAvailable(id, key),
     ),
@@ -52,16 +52,17 @@ export function preparePolyfills(files: PolyfillFile[]) {
 
 export function formatPolyfillCells(files: PolyfillFile[] | undefined) {
   if (files == null) {
-    return { everyBrowser: '—', likelyUnneeded: '—', oldBrowsersOnly: '—' }
+    return { everyBrowser: '—', widelyAvailable: '—', oldBrowsersOnly: '—' }
   }
-  const { likelyUnneeded, stillNeeded, oldBrowsersOnly } =
+  const { widelyAvailable, notWidelyAvailable, oldBrowsersOnly } =
     preparePolyfills(files)
-  const count = likelyUnneeded.length + stillNeeded.length
+  const count = widelyAvailable.length + notWidelyAvailable.length
 
   return {
     everyBrowser:
-      formatFirstName([...likelyUnneeded, ...stillNeeded]) || 'None',
-    likelyUnneeded: count === 0 ? '—' : `${likelyUnneeded.length} of ${count}`,
+      formatFirstName([...widelyAvailable, ...notWidelyAvailable]) || 'None',
+    widelyAvailable:
+      count === 0 ? '—' : `${widelyAvailable.length} of ${count}`,
     oldBrowsersOnly:
       oldBrowsersOnly.length === 0 ? 'None' : String(oldBrowsersOnly.length),
   }

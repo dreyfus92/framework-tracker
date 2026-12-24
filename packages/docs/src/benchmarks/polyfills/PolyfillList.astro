@@ -7,18 +7,18 @@ interface Props {
 }
 
 const { name, files } = Astro.props
-const { likelyUnneeded, stillNeeded, oldBrowsersOnly } = preparePolyfills(files)
+const { widelyAvailable, notWidelyAvailable, oldBrowsersOnly } =
+  preparePolyfills(files)
 ---
 
-{likelyUnneeded.length > 0 && (
+{widelyAvailable.length > 0 && (
   <>
     <p>
-      <strong>{name}</strong> sends these to every browser, but they are
-      probably not needed. All major browsers have supported them for at least
-      30 months:
+      <strong>{name}</strong> sends these to every browser, and all of them are
+      widely available:
     </p>
     <ul>
-      {likelyUnneeded.map((polyfill) => (
+      {widelyAvailable.map((polyfill) => (
         <li>
           <code>{polyfill}</code>
         </li>
@@ -26,14 +26,14 @@ const { likelyUnneeded, stillNeeded, oldBrowsersOnly } = preparePolyfills(files)
     </ul>
   </>
 )}
-{stillNeeded.length > 0 && (
+{notWidelyAvailable.length > 0 && (
   <>
     <p>
-      <strong>{name}</strong> sends these to every browser, and some browsers
-      may still need them:
+      <strong>{name}</strong> sends these to every browser, and they are not
+      widely available yet:
     </p>
     <ul>
-      {stillNeeded.map((polyfill) => (
+      {notWidelyAvailable.map((polyfill) => (
         <li>
           <code>{polyfill}</code>
         </li>
